@@ -15,6 +15,7 @@ PROFILE_DIR = (
     / "cookipdf/profile"
 )
 AUTH_COOKIE = "v-authenticated"
+REPO = "https://github.com/ojsef39/cookipdf"
 
 EXTRACT_JS = r"""
 () => {
@@ -106,6 +107,7 @@ h3 { font-size: 10pt; font-weight: 600; margin: 4mm 0 2mm; color: #555; }
 .tips { margin: 0; padding-left: 4.5mm; }
 .tips li { margin-bottom: 2mm; break-inside: avoid; }
 .source { color: #aaa; font-size: 7pt; margin-top: 2mm; word-break: break-all; }
+.source a { color: inherit; }
 """
 
 
@@ -180,7 +182,7 @@ def render(r: dict, source: str) -> str:
     <div>
       <div class="card"><h2>Zubereitung</h2>{steps}</div>
       {tips}
-      <div class="source">{e(source)}</div>
+      <div class="source">{e(source)}<br>Erstellt mit <a href="{REPO}">cookipdf</a> · {REPO.removeprefix("https://")}</div>
     </div>
   </section>
 </body></html>"""
